@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tải LiveCa - Phần mềm hát live</title>
+<meta name="description" content="Tải LiveCa cho máy tính Windows: lọc ồn, echo, chỉnh tông giọng, trộn nhạc YouTube. Bản Nghiệp dư miễn phí mãi.">
+<meta property="og:title" content="Tải LiveCa - Phần mềm hát live">
+<meta property="og:description" content="Lọc ồn, echo, chỉnh tông giọng, trộn nhạc YouTube. Bản Nghiệp dư miễn phí mãi.">
+<meta property="og:image" content="https://sonchuyen123-art.github.io/hatlive-capnhat/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: BVP; src: url(BeVietnamPro-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: BVP; src: url(BeVietnamPro-Bold.ttf); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: BVP, "Segoe UI", Arial, sans-serif; color: #fff;
+  background: radial-gradient(ellipse at 15% 0%, #4b1d9e 0%, transparent 55%), radial-gradient(ellipse at 100% 100%, #5a1fb0 0%, transparent 50%), #170a3a; }
+main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 48px; }
+header { display: flex; gap: 32px; align-items: center; }
+header img { width: 168px; height: 168px; border-radius: 36px; box-shadow: 0 0 40px #7b3cff66; flex: none; }
+h1 { margin: 0; font-size: 56px; line-height: 1.1; }
+.mo-ta { margin: 10px 0 22px; font-size: 18px; color: #e6defc; }
+.nut-tai { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 22px 28px; border-radius: 999px;
+  background: linear-gradient(#ffd23a, #ff9d0a); color: #1b0d38; font-size: 30px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 0 34px #ffb02e88; }
+.nut-tai:hover { filter: brightness(1.06); }
+.nut-tai svg { width: 38px; height: 38px; flex: none; }
+.dt-luu-y { display: none; margin: 12px 0 0; text-align: center; color: #ffd98a; font-size: 16px; }
+.dt-luu-y button { margin-left: 6px; font: inherit; color: #1b0d38; background: #ffd98a; border: 0; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+h2 { display: flex; align-items: center; gap: 24px; margin: 44px 0 24px; font-size: 44px; }
+h2::before, h2::after { content: ""; flex: 1; height: 3px; background: linear-gradient(90deg, transparent, #8a52ff); }
+h2::after { background: linear-gradient(90deg, #8a52ff, transparent); }
+.buoc { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 20px; }
+.the { background: #25125a99; border: 2px solid #7a45e6; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.the p { margin: 0; text-align: center; font-size: 20px; font-weight: 700; line-height: 1.35; }
+.so { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(#a066ff, #6b2ee0); display: grid; place-items: center; font-size: 26px; font-weight: 700; align-self: flex-start; }
+.hinh { flex: 1; display: grid; place-items: center; width: 100%; }
+.o-tai { width: 190px; height: 96px; border-radius: 28px; background: linear-gradient(#ffd23a, #ff9d0a); display: grid; place-items: center; }
+.o-tai svg { width: 54px; height: 54px; }
+.ss { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.xanh { background: #0b5bc4; border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.3; position: relative; text-align: left; }
+.xanh b { display: block; font-size: 15px; margin-bottom: 4px; }
+.xanh .link { color: #fff; text-decoration: underline; outline: 3px solid #ffc82e; outline-offset: 2px; border-radius: 2px; }
+.xanh .nuts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.xanh .nuts span { background: #e8edf5; color: #111; padding: 4px 10px; border-radius: 3px; font-size: 12px; }
+.xanh .nuts .chon { outline: 3px solid #ffc82e; outline-offset: 2px; }
+.xanh i { position: absolute; top: -10px; left: -10px; width: 24px; height: 24px; border-radius: 50%; background: #ffc82e; color: #1b0d38; font-style: normal; font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+.app { width: 100%; background: #0d0a22; border: 2px solid #5b3bb5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.app img { width: 56px; height: 56px; border-radius: 12px; }
+.app span { background: linear-gradient(#8a52ff, #5a26d6); border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 16px; outline: 3px solid #ffc82e; outline-offset: 3px; }
+.zalo { display: block; width: fit-content; margin: 40px auto 0; padding: 18px 44px; border-radius: 999px; background: linear-gradient(#3fd96b, #13a843);
+  color: #fff; font-size: 34px; font-weight: 700; text-decoration: none; box-shadow: 0 0 26px #2bd45f66; }
+footer { margin-top: 28px; text-align: center; color: #a99bd6; font-size: 14px; }
+footer a { color: #cbbcff; }
+@media (max-width: 820px) {
+  main { padding: 24px 14px 36px; }
+  header { flex-direction: column; gap: 16px; text-align: center; }
+  header img { width: 120px; height: 120px; border-radius: 28px; }
+  h1 { font-size: 36px; }
+  .mo-ta { font-size: 17px; }
+  .nut-tai { font-size: 22px; padding: 18px 20px; text-align: left; }
+  .dt-luu-y.hien { display: block; }
+  h2 { font-size: 30px; margin: 32px 0 18px; }
+  .buoc { grid-template-columns: 1fr; }
+  .the p { font-size: 18px; }
+  .zalo { font-size: 24px; padding: 16px 28px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Biểu tượng LiveCa">
+    <div>
+      <h1>LiveCa - Phần mềm hát live</h1>
+      <p class="mo-ta">Lọc ồn, echo, chỉnh tông giọng, trộn nhạc YouTube. Dùng với card ICON Upod Pro, Cube 2 Nano, Focusrite.</p>
+      <a class="nut-tai" href="https://github.com/sonchuyen123-art/hatlive-capnhat/releases/latest/download/LiveCa-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 17v3h16v-3"/></svg>
+        TẢI LIVECA CHO MÁY TÍNH WINDOWS
+      </a>
+      <p class="dt-luu-y" id="dt">LiveCa chạy trên máy tính Windows. Hãy mở trang này trên máy tính.<button type="button" id="chep">Chép link</button></p>
+    </div>
+  </header>
+
+  <h2>Cài trong 3 bước</h2>
+  <section class="buoc">
+    <div class="the">
+      <div class="so">1</div>
+      <div class="hinh"><div class="o-tai"><svg viewBox="0 0 24 24" fill="none" stroke="#1b0d38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 17v3h16v-3"/></svg></div></div>
+      <p>Bấm nút tải, rồi mở file LiveCa-Setup vừa tải</p>
+    </div>
+    <div class="the">
+      <div class="so">2</div>
+      <div class="hinh ss">
+        <div class="xanh"><i>a</i><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><br><span class="link">More info</span></div>
+        <div class="xanh"><i>b</i><b>Windows protected your PC</b>App: LiveCa-Setup.exe<br>Publisher: Unknown publisher<div class="nuts"><span class="chon">Run anyway</span><span>Don't run</span></div></div>
+      </div>
+      <p>Nếu Windows hiện khung xanh: bấm "More info", sau đó bấm "Run anyway"</p>
+    </div>
+    <div class="the">
+      <div class="so">3</div>
+      <div class="hinh"><div class="app"><img src="icon.png" alt=""><span>DÙNG BẢN NGHIỆP DƯ</span></div></div>
+      <p>Cài xong, mở LiveCa, bấm "DÙNG BẢN NGHIỆP DƯ"</p>
+    </div>
+  </section>
+
+  <a class="zalo" href="https://zalo.me/0989389313">Zalo hỗ trợ: 0989389313</a>
+  <footer>Bản Nghiệp dư miễn phí mãi. Cần Windows 64-bit. <a href="https://github.com/sonchuyen123-art/hatlive-capnhat/releases">Các bản đã phát hành</a></footer>
+</main>
+<script>
+// Dien thoai khong cai duoc LiveCa: nhac mo tren may tinh, cho chep link trang
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.getElementById('dt').classList.add('hien');
+document.getElementById('chep').onclick = function () {
+  navigator.clipboard.writeText(location.href).then(() => { this.textContent = 'Đã chép'; });
+};
+</script>
+</body>
+</html>
